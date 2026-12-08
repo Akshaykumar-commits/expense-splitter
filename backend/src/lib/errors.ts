@@ -1,0 +1,10 @@
+/** An application error with an HTTP response status. */
+export class AppError extends Error {
+  public readonly statusCode: number;
+
+  public constructor(statusCode: number, message: string) {
+    super(message);
+    this.name = "AppError";
+    this.statusCode = statusCode;
+  }
+}
