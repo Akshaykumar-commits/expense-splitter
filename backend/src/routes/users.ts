@@ -1,7 +1,8 @@
 import { Router } from "express";
+import { AppError } from "../lib/errors.js";
 import { prisma } from "../lib/prisma.js";
 import { requireUser } from "../middleware/requireUser.js";
-import { createUserSchema, updateUserSchema } from "../schemas/users.js";
+import { createUserSchema, lookupUserQuerySchema, updateUserSchema } from "../schemas/users.js";
 
 export const usersRouter = Router();
 
@@ -19,6 +20,16 @@ usersRouter.post("/", async (request, response) => {
     select: userFields,
   });
   response.status(201).json(user);
+});
+
+usersRouter.get("/lookup", async (request, response) => {
+  const { email } = lookupUserQuerySchema.parse(request.query);
+  const user = await prisma.user.findUnique({
+    where: { email },
+    select: { id: true, name: true, email: true },
+  });
+  if (!user) throw new AppError(404, "No user found with that email");
+  response.json(user);
 });
 
 usersRouter.use(requireUser);

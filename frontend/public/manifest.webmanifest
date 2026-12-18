@@ -1,0 +1,16 @@
+{
+  "name": "Expense Splitter",
+  "short_name": "Splitter",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#002970",
+  "theme_color": "#002970",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

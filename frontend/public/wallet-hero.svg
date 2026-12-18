@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" fill="none">
+  <defs>
+    <linearGradient id="wallet" x1="74" y1="108" x2="286" y2="237" gradientUnits="userSpaceOnUse"><stop stop-color="#747BFF"/><stop offset=".52" stop-color="#5358D6"/><stop offset="1" stop-color="#292E80"/></linearGradient>
+    <linearGradient id="flap" x1="100" y1="124" x2="285" y2="207" gradientUnits="userSpaceOnUse"><stop stop-color="#B5A1FF"/><stop offset=".48" stop-color="#7564E8"/><stop offset="1" stop-color="#3D4EAA"/></linearGradient>
+    <linearGradient id="card" x1="143" y1="38" x2="271" y2="124" gradientUnits="userSpaceOnUse"><stop stop-color="#35D2F4"/><stop offset=".52" stop-color="#7A75FF"/><stop offset="1" stop-color="#C07BFF"/></linearGradient>
+    <linearGradient id="coin" x1="82" y1="58" x2="130" y2="106" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF0AC"/><stop offset=".5" stop-color="#F8BD55"/><stop offset="1" stop-color="#D98029"/></linearGradient>
+    <radialGradient id="shine" cx="0" cy="0" r="1" gradientTransform="matrix(99 0 0 58 128 111)" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF" stop-opacity=".35"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></radialGradient>
+    <filter id="shadow" x="35" y="15" width="300" height="270" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+  <ellipse cx="185" cy="230" fill="#050817" opacity=".55" rx="116" ry="20" filter="url(#shadow)"/>
+  <g transform="rotate(-10 195 89)">
+    <rect x="116" y="43" width="157" height="97" rx="18" fill="#E7EAFB" opacity=".95"/>
+    <rect x="116.5" y="43.5" width="156" height="96" rx="17.5" stroke="#FFF" stroke-opacity=".64"/>
+    <rect x="134" y="63" width="31" height="22" rx="5" fill="url(#card)"/>
+    <path d="M134 105h119M134 116h60" stroke="#7E86B2" stroke-linecap="round" stroke-opacity=".5" stroke-width="5"/>
+    <circle cx="239" cy="74" r="10" fill="#F4A8C8"/><circle cx="251" cy="74" r="10" fill="#FFCF83" fill-opacity=".9"/>
+  </g>
+  <g transform="rotate(11 105 78)">
+    <circle cx="107" cy="79" r="28" fill="#9E5CEB" opacity=".3"/>
+    <circle cx="105" cy="76" r="25" fill="url(#coin)"/>
+    <circle cx="105" cy="76" r="18" stroke="#FFF4CC" stroke-opacity=".7" stroke-width="2"/>
+    <path d="M105 63v26m8-20c-1-4-4-6-8-6-5 0-8 3-8 7 0 10 16 4 16 13 0 4-4 7-8 7-4 0-7-2-8-6" stroke="#9D5B24" stroke-linecap="round" stroke-width="3"/>
+  </g>
+  <g transform="rotate(4 183 176)">
+    <rect x="57" y="118" width="249" height="115" rx="25" fill="#14174F"/>
+    <rect x="60" y="112" width="243" height="114" rx="24" fill="url(#wallet)"/>
+    <rect x="60.5" y="112.5" width="242" height="113" rx="23.5" stroke="#D4CCFF" stroke-opacity=".36"/>
+    <path d="M77 133c23-11 62-17 103-14 41 2 80 13 108 30v57H77v-73Z" fill="url(#shine)"/>
+    <path d="M62 157c45-12 96-13 142-4 38 7 70 18 98 34v21c-67-27-147-37-240-18v-33Z" fill="url(#flap)"/>
+    <path d="M63 188c73-19 153-13 237 13" stroke="#D7D4FF" stroke-opacity=".4" stroke-width="2"/>
+    <rect x="237" y="160" width="71" height="48" rx="15" fill="#202966" stroke="#CFCCFF" stroke-opacity=".4"/>
+    <circle cx="277" cy="184" r="4" fill="#C8D7FF"/>
+    <path d="M84 135h34" stroke="#FFF" stroke-linecap="round" stroke-opacity=".58" stroke-width="5"/>
+  </g>
+  <circle cx="296" cy="83" r="4" fill="#B9EAFF"/><circle cx="61" cy="117" r="3" fill="#E6BDFF"/><circle cx="306" cy="124" r="2.5" fill="#FFF1B8"/>
+</svg>

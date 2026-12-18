@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+export const lookupUserQuerySchema = z.object({
+  email: z.string().trim().email(),
+}).strict();
+
 export const createUserSchema = z.object({
   name: z.string().trim().min(1).max(120),
   email: z.string().trim().email().max(320),

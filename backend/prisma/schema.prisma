@@ -1,5 +1,6 @@
 generator client {
   provider = "prisma-client-js"
+  engineType = "binary"
 }
 
 datasource db {
@@ -18,20 +19,38 @@ enum SettlementStatus {
   CONFIRMED
 }
 
+enum PersonalExpenseCategory {
+  FOOD
+  TRANSPORT
+  BILLS
+  HEALTH
+  EDUCATION
+  SHOPPING
+  HOME
+  OTHER
+  SUBSCRIPTION
+}
+
 model User {
-  id                String         @id @default(uuid()) @db.Uuid
+  id                String             @id @default(uuid()) @db.Uuid
   name              String
-  email             String         @unique
+  email             String             @unique
   phone             String?
   upiId             String?
-  createdAt         DateTime       @default(now())
-  createdGroups     Group[]        @relation("GroupCreator")
+  createdAt         DateTime           @default(now())
+  createdGroups     Group[]            @relation("GroupCreator")
   memberships       GroupMember[]
-  paidExpenses      Expense[]      @relation("ExpensePayer")
-  createdExpenses   Expense[]      @relation("ExpenseCreator")
+  paidExpenses      Expense[]          @relation("ExpensePayer")
+  createdExpenses   Expense[]          @relation("ExpenseCreator")
   shares            ExpenseShare[]
-  settlementsFrom   Settlement[]   @relation("SettlementFrom")
-  settlementsTo     Settlement[]   @relation("SettlementTo")
+  settlementsFrom   Settlement[]       @relation("SettlementFrom")
+  settlementsTo     Settlement[]       @relation("SettlementTo")
+  personalExpenses  PersonalExpense[]
+  personalBudgets   PersonalBudget[]
+  recurringPayments RecurringPayment[]
+  survivalPlan      SurvivalPlan?
+  savingsGoals      SavingsGoal[]
+  savingsContributions SavingsContribution[]
 }
 
 model Group {
@@ -64,19 +83,19 @@ model GroupMember {
 }
 
 model Expense {
-  id            String         @id @default(uuid()) @db.Uuid
-  groupId       String         @db.Uuid
-  description   String
-  amountPaise   Int
-  paidById      String         @db.Uuid
-  createdById   String         @db.Uuid
-  expenseDate   DateTime
-  createdAt     DateTime       @default(now())
-  deletedAt     DateTime?
-  group         Group          @relation(fields: [groupId], references: [id], onDelete: Cascade)
-  paidBy        User           @relation("ExpensePayer", fields: [paidById], references: [id])
-  createdBy     User           @relation("ExpenseCreator", fields: [createdById], references: [id])
-  shares        ExpenseShare[]
+  id          String         @id @default(uuid()) @db.Uuid
+  groupId     String         @db.Uuid
+  description String
+  amountPaise Int
+  paidById    String         @db.Uuid
+  createdById String         @db.Uuid
+  expenseDate DateTime
+  createdAt   DateTime       @default(now())
+  deletedAt   DateTime?
+  group       Group          @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  paidBy      User           @relation("ExpensePayer", fields: [paidById], references: [id])
+  createdBy   User           @relation("ExpenseCreator", fields: [createdById], references: [id])
+  shares      ExpenseShare[]
 
   @@index([groupId])
   @@index([paidById])
@@ -113,4 +132,96 @@ model Settlement {
   @@index([groupId])
   @@index([fromUserId])
   @@index([toUserId])
+}
+
+model PersonalExpense {
+  id                   String                  @id @default(uuid()) @db.Uuid
+  userId               String                  @db.Uuid
+  amountPaise          Int
+  category             PersonalExpenseCategory
+  description          String?
+  spentOn              DateTime
+  createdAt            DateTime                @default(now())
+  updatedAt            DateTime                @updatedAt
+  deletedAt            DateTime?
+  user                 User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recurringPaymentLogs RecurringPaymentLog[]
+
+  @@index([userId, spentOn])
+}
+
+model PersonalBudget {
+  id         String @id @default(uuid()) @db.Uuid
+  userId     String @db.Uuid
+  month      String
+  limitPaise Int
+  user       User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, month])
+  @@index([userId])
+}
+
+model RecurringPayment {
+  id          String                  @id @default(uuid()) @db.Uuid
+  userId      String                  @db.Uuid
+  name        String
+  amountPaise Int
+  category    PersonalExpenseCategory
+  dayOfMonth  Int
+  active      Boolean                 @default(true)
+  createdAt   DateTime                @default(now())
+  updatedAt   DateTime                @updatedAt
+  user        User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  logs        RecurringPaymentLog[]
+
+  @@index([userId])
+}
+
+model RecurringPaymentLog {
+  id                 String           @id @default(uuid()) @db.Uuid
+  recurringPaymentId String           @db.Uuid
+  month              String
+  expenseId          String           @db.Uuid
+  recurringPayment   RecurringPayment @relation(fields: [recurringPaymentId], references: [id], onDelete: Cascade)
+  expense            PersonalExpense  @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+
+  @@unique([recurringPaymentId, month])
+}
+
+model SurvivalPlan {
+  id                 String   @id @default(uuid()) @db.Uuid
+  userId             String   @unique @db.Uuid
+  nextAllowanceDate  DateTime
+  allowancePaise     Int
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model SavingsGoal {
+  id           String                @id @default(uuid()) @db.Uuid
+  userId       String                @db.Uuid
+  name         String
+  targetPaise  Int
+  savedPaise   Int                   @default(0)
+  targetDate   DateTime?
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+  user         User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  contributions SavingsContribution[]
+
+  @@index([userId])
+}
+
+model SavingsContribution {
+  id          String      @id @default(uuid()) @db.Uuid
+  goalId      String      @db.Uuid
+  userId      String      @db.Uuid
+  amountPaise Int
+  createdAt   DateTime    @default(now())
+  goal        SavingsGoal @relation(fields: [goalId], references: [id], onDelete: Cascade)
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([goalId])
+  @@index([userId])
 }
