@@ -4,15 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#002970" />
-    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <title>Expense Splitter</title>
+    <style>
+      .boot-splash { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; background: #002970; color: #eff5ff; font: 700 20px system-ui, sans-serif; }
+      .boot-splash img { width: 88px; height: 78px; object-fit: contain; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="boot-splash" role="status"><img src="/brand-mark.svg" alt="" /><span>Expense Splitter</span></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

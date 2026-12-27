@@ -1622,8 +1622,9 @@ body::before { content: none !important; }
   .paytm-rail a { display: flex; min-height: 48px; align-items: center; gap: 12px; padding: 0 13px; color: #D9E8FA; border-radius: 12px; font-size: 13px; font-weight: 650; text-decoration: none; }
   .paytm-rail a > span:first-child { display: grid; width: 25px; place-items: center; color: #91DFF4; font-size: 20px; }
   .paytm-rail a.active:not(.paytm-rail-brand) { color: white; background: rgba(255,255,255,.13); }
-  .paytm-rail .paytm-rail-brand { min-height: 72px; margin-bottom: 12px; color: white; font-size: 13px; font-weight: 800; }
-  .paytm-rail .paytm-rail-brand > img { display: block; width: min(100%, 184px); height: auto; max-height: 70px; flex: 0 1 auto; object-fit: contain; }
+  .paytm-rail .paytm-rail-brand { min-height: 62px; margin-bottom: 22px; padding-inline: 5px; gap: 8px; color: white; font-size: 13px; font-weight: 800; }
+  .paytm-rail .paytm-rail-brand > img { display: block; width: 36px; height: 36px; flex: 0 0 36px; object-fit: contain; }
+  .paytm-rail .paytm-rail-brand > span:first-child { display: inline; width: auto; color: white; font-size: 13px; }
   .paytm-main-column { width: min(100%, 1100px); padding-bottom: 40px; }
   .app-shell.paytm-shell .topbar.paytm-topbar { min-height: 88px; padding: 18px 32px 24px; border-radius: 0 0 28px 28px; }
   .app-shell.paytm-shell .page-shell { padding: 26px 30px 0; }
@@ -1681,4 +1682,19 @@ body .welcome-page h1,body .welcome-page .eyebrow { color: #002970; }
 body .welcome-page .welcome-card { color: #14243A; background: white; border: 1px solid #E2E8F0; box-shadow: 0 5px 18px rgba(0,41,112,.07); }
 body .welcome-page .welcome-card h2,body .welcome-page .welcome-card p { color: #14243A; }
 body .welcome-page .welcome-card > span { color: #002970; background: #E5F8FD; }
+
+.split-service-page { display: grid; gap: 16px; max-width: 760px; }
+.split-service-page > .button { justify-self: start; }
+.split-service-page .panel { display: grid; gap: 14px; }
+.split-service-action, .split-service-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.split-service-row { padding: 12px; border: 1px solid #DDE5EE; border-radius: 12px; background: #F5F9FC; }
+.split-service-row strong { margin-left: 5px; color: #002970; }
+.reminders-card .reminder-actions { display: grid; gap: 10px; padding: 0; list-style: none; }
+.reminder-actions li { display: grid; gap: 4px; padding: 10px 0; border-bottom: 1px solid #DDE5EE; }
+.reminder-actions li:last-child { border-bottom: 0; }
+.reminder-actions a { color: #006B9E; font-weight: 700; text-decoration: underline; }
+.allocation-summary { margin: 12px 0 0; padding: 10px 12px; color: #002970; background: #E5F8FD; border-radius: 10px; font-weight: 700; }
+.auth-card .auth-mark { background: #002970; border-radius: 14px; }
+.auth-mark img { display: block; width: 36px; height: 36px; }
+.welcome-brand-mark { display: block; width: 64px; height: 64px; padding: 8px; background: #002970; border-radius: 18px; }
 

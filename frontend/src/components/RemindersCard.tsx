@@ -1,5 +1,6 @@
 import type { SavingsGoalSummary, SmartBudget, SurvivalState, UpcomingRecurringPayments } from "../api/types";
-import { buildReminderMessages } from "../lib/reminders";
+import { Link } from "react-router-dom";
+import { buildReminderItems } from "../lib/reminders";
 
 interface RemindersCardProps {
   upcoming: UpcomingRecurringPayments | null;
@@ -10,10 +11,13 @@ interface RemindersCardProps {
 }
 
 export function RemindersCard({ upcoming, survival, smartBudget, goals, incomplete = false }: RemindersCardProps) {
-  const messages = buildReminderMessages({ upcoming, survival, smartBudget, goals });
+  const messages = buildReminderItems({ upcoming, survival, smartBudget, goals });
   return <section className="panel reminders-card" aria-labelledby="reminders-heading">
     <h2 id="reminders-heading">Reminders</h2>
-    {messages.length > 0 ? <ul>{messages.map((message) => <li key={message}>{message}</li>)}</ul> : <p>No reminders right now.</p>}
+    {messages.length > 0 ? <ul className="reminder-actions">{messages.map((item) => <li key={item.id}>
+      <span>{item.message}</span>
+      <Link to={item.to} state={item.focus ? { focusReminder: item.focus } : undefined}>{item.action} →</Link>
+    </li>)}</ul> : <p>No reminders right now.</p>}
     {incomplete ? <small>Some reminders could not be loaded.</small> : null}
   </section>;
 }

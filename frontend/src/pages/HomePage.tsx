@@ -308,14 +308,14 @@ function ServiceGroup({ title, items, extra = false }: { title: string; items: S
 
 function PaytmServiceHub() {
   const splitItems: ServiceItem[] = [
-    { label: "New Group", to: "/groups", icon: "group" },
-    { label: "Split Equal", to: "/groups", icon: "equal" },
-    { label: "Exact Split", to: "/groups", icon: "exact" },
-    { label: "% Split", to: "/groups", icon: "percent" },
-    { label: "Settle Up", to: "/groups", icon: "settle" },
-    { label: "Pending", to: "/groups", icon: "pending" },
-    { label: "UPI Pay", to: "/groups", icon: "pay", badge: "SOON", badgeKind: "soon" },
-    { label: "Remind", to: "/groups", icon: "remind", badge: "WA", badgeKind: "whatsapp" },
+    { label: "New Group", to: "/groups#create-group", icon: "group" },
+    { label: "Split Equal", to: "/split/equal", icon: "equal" },
+    { label: "Exact Split", to: "/split/exact", icon: "exact" },
+    { label: "% Split", to: "/split/percentage", icon: "percent" },
+    { label: "Settle Up", to: "/split/settle", icon: "settle" },
+    { label: "Pending", to: "/split/pending", icon: "pending" },
+    { label: "UPI Pay", to: "/split/pay", icon: "pay" },
+    { label: "Remind", to: "/split/remind", icon: "remind", badge: "WA", badgeKind: "whatsapp" },
   ];
   const moneyItems: ServiceItem[] = [
     { label: "Add Expense", to: "/money", icon: "add", state: { openAddExpense: true } },

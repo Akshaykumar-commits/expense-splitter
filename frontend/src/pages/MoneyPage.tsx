@@ -185,6 +185,15 @@ export function MoneyPage() {
     }
   }, [location.key]);
 
+  useEffect(() => {
+    const state = location.state;
+    if (loading || typeof state !== "object" || state === null || !("focusReminder" in state)) return;
+    if (state.focusReminder === "budget") startBudgetEdit();
+    else if (state.focusReminder === "survival") startSurvivalSetup();
+    else return;
+    navigate(location.pathname, { replace: true, state: null });
+  }, [location.key, loading]);
+
   function startEdit(expense: PersonalExpense) {
     setEditing(expense);
     setAmount(paiseToRupeesInput(expense.amountPaise));
