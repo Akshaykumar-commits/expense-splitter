@@ -4,7 +4,9 @@ import { api, getCurrentUserId } from "../api/client";
 import type { User } from "../api/types";
 
 export function Layout() {
-  const groupId = useMatch("/groups/:groupId/*")?.params.groupId ?? useMatch("/groups/:groupId")?.params.groupId;
+  const nestedGroupMatch = useMatch("/groups/:groupId/*");
+  const groupMatch = useMatch("/groups/:groupId");
+  const groupId = nestedGroupMatch?.params.groupId ?? groupMatch?.params.groupId;
   const [user, setUser] = useState<User | null>(null);
   const [showAddSheet, setShowAddSheet] = useState(false);
   const [activeAddTab, setActiveAddTab] = useState<"personal" | "split">("personal");
