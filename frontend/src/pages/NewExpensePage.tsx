@@ -8,14 +8,9 @@ import { Field } from "../components/Field";
 import { Loading } from "../components/Loading";
 import { useToast } from "../components/Toast";
 import { formatPaise, rupeesToPaise } from "../lib/money";
+import { allocatePercentages, percentageAmounts } from "../lib/percentageSplit";
 
 type SplitType = "EQUAL" | "AMOUNT" | "PERCENTAGE";
-
-function percentToBasisPoints(value: string): bigint {
-  const match = /^(\d+)(?:\.(\d{1,2}))?$/.exec(value.trim());
-  if (!match || match[1] === undefined) throw new Error("Enter percentages with up to 2 decimal places");
-  return BigInt(match[1]) * 100n + BigInt((match[2] ?? "").padEnd(2, "0") || "0");
-}
 
 export function NewExpensePage() {
   const { groupId = "" } = useParams();
@@ -57,6 +52,8 @@ export function NewExpensePage() {
   useEffect(() => { void load(); }, [load]);
 
   const participants = (group?.members ?? []).filter((member) => selected[member.userId]);
+  const participantIds = participants.map((member) => member.userId);
+  const percentageAllocation = allocatePercentages(participantIds, percentageInputs);
   let totalPaise: number | null = null;
   try { if (amount) totalPaise = rupeesToPaise(amount); } catch { /* Input is still being entered. */ }
   const orderedIds = participants.map((member) => member.userId).sort((a, b) => a.localeCompare(b));
@@ -72,11 +69,19 @@ export function NewExpensePage() {
         const remaining = totalPaise - allocated;
         allocationSummary = `${formatPaise(allocated)} assigned · ${formatPaise(Math.abs(remaining))} ${remaining < 0 ? "over total" : "left to assign"}`;
       }
-    } else if (splitType === "PERCENTAGE") {
-      const points = participants.reduce((sum, member) => sum + (percentageInputs[member.userId]?.trim() ? percentToBasisPoints(percentageInputs[member.userId]!) : 0n), 0n);
-      if (points <= BigInt(Number.MAX_SAFE_INTEGER)) allocationSummary = `${Number(points) / 100}% assigned · ${Number(points > 10000n ? points - 10000n : 10000n - points) / 100}% ${points > 10000n ? "over 100%" : "left to assign"}`;
+    } else if (splitType === "PERCENTAGE" && participantIds.length > 0) {
+      allocationSummary = percentageAllocation.error ?? "100% allocated";
     }
   } catch { /* Wait for valid input before showing the allocation total. */ }
+  const percentagePreview = splitType === "PERCENTAGE" && totalPaise !== null && totalPaise > 0 && !percentageAllocation.error
+    ? percentageAmounts(totalPaise, participantIds, percentageAllocation.points) : {};
+  function useAutomaticShare(userId: string) {
+    setPercentageInputs((current) => {
+      const next = { ...current };
+      delete next[userId];
+      return next;
+    });
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -105,17 +110,11 @@ export function NewExpensePage() {
         if (shareTotal !== BigInt(amountPaise)) throw new Error("Exact shares must add up to the expense total");
         payload = { ...base, splitType, participants: shares };
       } else {
-        const basisPoints = participants.map((member) => ({
-          userId: member.userId,
-          basisPoints: percentToBasisPoints(percentageInputs[member.userId] ?? ""),
-        }));
-        if (basisPoints.some((share) => share.basisPoints > 10000n)) throw new Error("A participant's percentage cannot exceed 100");
-        const totalBasisPoints = basisPoints.reduce((sum, share) => sum + share.basisPoints, 0n);
-        if (totalBasisPoints !== 10000n) throw new Error("Percentages must add up to 100");
+        if (percentageAllocation.error) throw new Error(percentageAllocation.error);
         payload = {
           ...base,
           splitType,
-          participants: basisPoints.map(({ userId, basisPoints: points }) => ({ userId, percent: Number(points) / 100 })),
+          participants: participantIds.map((userId) => ({ userId, percent: (percentageAllocation.points[userId] ?? 0) / 100 })),
         };
       }
       await api.createExpense(groupId, payload);
@@ -156,23 +155,43 @@ export function NewExpensePage() {
         </div>
         <fieldset className="participant-fieldset">
           <legend>Participants</legend>
-          <p className="muted">{splitType === "EQUAL" ? "The total is divided equally among selected people." : splitType === "AMOUNT" ? "Enter each person's share in rupees. The shares must add up to the total." : "Enter each person's percentage. All percentages must add up to 100%."}</p>
+          <p className="muted">{splitType === "EQUAL" ? "The total is divided equally among selected people." : splitType === "AMOUNT" ? "Enter each person's share in rupees. The shares must add up to the total." : "Shares start equal. Edit anyone's percentage and the remaining percentage is divided equally among people set to Auto."}</p>
+          {splitType === "PERCENTAGE" && Object.keys(percentageInputs).length > 0 ? <button className="text-button reset-shares" type="button" onClick={() => setPercentageInputs({})}>Reset all to equal</button> : null}
           <div className="choice-list">
             {(group?.members ?? []).map((member) => {
               const isSelected = selected[member.userId] ?? false;
-              return <label className="choice-row" key={member.userId}>
-                <input type="checkbox" checked={isSelected} onChange={(event) => setSelected((current) => ({ ...current, [member.userId]: event.target.checked }))} />
-                <span>{member.user.name}</span>
+              const manual = percentageInputs[member.userId] !== undefined;
+              return <div className="choice-row" key={member.userId}>
+                <label className="participant-choice">
+                  <input type="checkbox" checked={isSelected} onChange={(event) => {
+                    setSelected((current) => ({ ...current, [member.userId]: event.target.checked }));
+                    if (!event.target.checked) useAutomaticShare(member.userId);
+                  }} />
+                  <span>{member.user.name}</span>
+                </label>
                 {isSelected && splitType === "EQUAL" && equalShare(member.userId) !== null ? <strong className="money">{formatPaise(equalShare(member.userId)!)}</strong> : null}
                 {isSelected && splitType === "AMOUNT" ? <input className="input" type="text" inputMode="decimal" aria-label={`Share for ${member.user.name} in rupees`} placeholder="₹0.00" value={amountInputs[member.userId] ?? ""} onChange={(event) => setAmountInputs((current) => ({ ...current, [member.userId]: event.target.value }))} /> : null}
-                {isSelected && splitType === "PERCENTAGE" ? <input className="input" type="text" inputMode="decimal" aria-label={`Percentage for ${member.user.name}`} placeholder="0 %" value={percentageInputs[member.userId] ?? ""} onChange={(event) => setPercentageInputs((current) => ({ ...current, [member.userId]: event.target.value }))} /> : null}
-              </label>;
+                {isSelected && splitType === "PERCENTAGE" ? <div className="percentage-share">
+                  <div className="percentage-control">
+                    <input className="input" type="text" inputMode="decimal" aria-label={`Percentage for ${member.user.name}`}
+                      placeholder="0" value={percentageAllocation.values[member.userId] ?? ""}
+                      onFocus={(event) => event.currentTarget.select()}
+                      onChange={(event) => setPercentageInputs((current) => ({ ...current, [member.userId]: event.target.value }))}
+                      onBlur={(event) => { if (!event.target.value.trim()) useAutomaticShare(member.userId); }} />
+                    <span aria-hidden="true">%</span>
+                  </div>
+                  <div className="percentage-meta">
+                    {manual ? <button className="text-button" type="button" aria-label={`Set ${member.user.name} to automatic share`} onClick={() => useAutomaticShare(member.userId)}>Use Auto</button> : <small>Auto</small>}
+                    {percentagePreview[member.userId] !== undefined ? <strong>{formatPaise(percentagePreview[member.userId]!)}</strong> : null}
+                  </div>
+                </div> : null}
+              </div>;
             })}
           </div>
           {allocationSummary ? <p className="allocation-summary" role="status">{allocationSummary}</p> : null}
         </fieldset>
         <ErrorMessage message={error} />
-        <Button type="submit" disabled={saving}>{saving ? "Saving…" : "Save expense"}</Button>
+        <Button type="submit" disabled={saving || (splitType === "PERCENTAGE" && Boolean(percentageAllocation.error))}>{saving ? "Saving…" : "Save expense"}</Button>
       </form>
     </>
   );

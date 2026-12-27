@@ -1697,4 +1697,13 @@ body .welcome-page .welcome-card > span { color: #002970; background: #E5F8FD; }
 .auth-card .auth-mark { background: #002970; border-radius: 14px; }
 .auth-mark img { display: block; width: 36px; height: 36px; }
 .welcome-brand-mark { display: block; width: 64px; height: 64px; padding: 8px; background: #002970; border-radius: 18px; }
+.participant-fieldset .choice-row { grid-template-columns: minmax(0, 1fr) auto; }
+.participant-choice { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.percentage-share { display: grid; gap: 4px; min-width: 104px; }
+.percentage-control { position: relative; }
+.percentage-control .input { width: 100%; padding-right: 28px; }
+.percentage-control > span { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: #40566d; pointer-events: none; }
+.percentage-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #40566d; font-size: .8rem; }
+.percentage-meta .text-button, .reset-shares { color: #006b9e; }
+.reset-shares { margin-bottom: 10px; }
 
