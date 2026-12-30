@@ -22,7 +22,7 @@ export function Layout() {
   return (
     <div className={`app-shell paytm-shell ${groupId ? "has-group-nav" : ""}`}>
       <nav className="paytm-rail" aria-label="Main sections">
-        <Link to="/home" className="paytm-rail-brand"><img src="/brand-mark.svg" alt="" /><span>Expense Splitter</span></Link>
+        <Link to="/home" className="paytm-rail-brand"><img src="/splitter-brand-v2.svg" alt="" /><span>Expense Splitter</span></Link>
         <NavLink to="/home" end><span aria-hidden="true">⌂</span>Home</NavLink>
         <NavLink to="/groups"><span aria-hidden="true">◉</span>Split Groups</NavLink>
         <NavLink to="/money"><span aria-hidden="true">₹</span>My Money</NavLink>

@@ -45,7 +45,7 @@ export function LoginPage() {
   return (
     <main className="narrow">
       <section className="auth-card">
-        <div className="auth-mark" aria-hidden="true"><img src="/brand-mark.svg" alt="" /></div>
+        <div className="auth-mark" aria-hidden="true"><img src="/splitter-brand-v2.svg" alt="" /></div>
         <h1>Expense Splitter</h1>
         <p className="auth-subtitle">Keep shared spending clear and settled.</p>
         <div className="mode-switch" role="tablist" aria-label="Account options">
