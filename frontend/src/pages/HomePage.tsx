@@ -29,8 +29,8 @@ function categoryName(category: PersonalExpense["category"]): string {
 }
 
 const categoryColors: Record<PersonalExpense["category"], string> = {
-  FOOD: "#35BDF5", TRANSPORT: "#A855F7", BILLS: "#FBBF24", HEALTH: "#45E69A",
-  EDUCATION: "#FB7185", SHOPPING: "#818CF8", HOME: "#2DD4BF", OTHER: "#94A3B8", SUBSCRIPTION: "#C084FC",
+  FOOD: "#319366", TRANSPORT: "#477f94", BILLS: "#bd8a42", HEALTH: "#74b69a",
+  EDUCATION: "#8577aa", SHOPPING: "#a96270", HOME: "#5e8b72", OTHER: "#91a39a", SUBSCRIPTION: "#6c85aa",
 };
 
 interface SplitDashboard {
@@ -113,8 +113,8 @@ export function HomePage() {
     : "conic-gradient(#26304f 0 100%)";
   return (
     <section className="home-page home-dashboard">
-      <p className="eyebrow paytm-home-eyebrow">Your money, your way</p>
-      <h1 className="paytm-home-title">A little more in control.</h1>
+      <p className="eyebrow paytm-home-eyebrow">Workspace</p>
+      <h1 className="paytm-home-title">Overview</h1>
       <ScanPayCard />
 
       <section className="paytm-dashboard-hero" aria-label="Your money summary">
@@ -181,19 +181,19 @@ function ServiceGlyph({ kind }: { kind: string }) {
   const paths: Record<string, ReactNode> = {
     group: <><circle cx="9" cy="7.5" r="3.1" fill="currentColor" /><circle cx="17" cy="9" r="2.5" fill="currentColor" /><path d="M2.7 19.5c.3-4 2.4-6 6.3-6s6 2 6.3 6zM14.2 14c3.8-.8 6.3 1.1 6.9 5.5h-4.1c-.2-2.2-1.1-4-2.8-5.5z" fill="currentColor" /></>,
     equal: <><rect x="4" y="7" width="16" height="3.5" rx="1.75" fill="currentColor" /><rect x="4" y="13.5" width="16" height="3.5" rx="1.75" fill="currentColor" /></>,
-    exact: <><rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor" /><rect x="7" y="7" width="10" height="1.7" rx=".8" fill="#E5F8FD" /><rect x="7" y="11" width="7" height="1.7" rx=".8" fill="#E5F8FD" /><rect x="7" y="15" width="10" height="1.7" rx=".8" fill="#E5F8FD" /></>,
+    exact: <><rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor" /><rect x="7" y="7" width="10" height="1.7" rx=".8" fill="#e5f6e9" /><rect x="7" y="11" width="7" height="1.7" rx=".8" fill="#e5f6e9" /><rect x="7" y="15" width="10" height="1.7" rx=".8" fill="#e5f6e9" /></>,
     percent: <><circle cx="7" cy="7" r="3" fill="currentColor" /><circle cx="17" cy="17" r="3" fill="currentColor" /><path d="M5.3 18.7 18.7 5.3" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></>,
     settle: <><path d="M3.5 7h15l-3-3h4.8v4.8l-2.8-2.8H3.5zM20.5 17h-15l3 3H3.7v-4.8l2.8 2.8h14z" fill="currentColor" /></>,
-    pending: <><circle cx="12" cy="12" r="10" fill="currentColor" /><circle cx="12" cy="12" r="7.2" fill="#E5F8FD" /><path d="M11 7h2v5.3l3.3 2-1 1.7-4.3-2.7z" fill="currentColor" /></>,
-    pay: <><rect x="3" y="5" width="18" height="14" rx="3" fill="currentColor" /><rect x="5" y="8" width="14" height="2.2" rx="1" fill="#8FE2F5" /><text x="8" y="16" fill="#FFFFFF" fontSize="7" fontWeight="800">₹</text></>,
-    remind: <><path d="M12 3a9 9 0 0 0-7.6 13.8L3 21l4.3-1.4A9 9 0 1 0 12 3z" fill="currentColor" /><circle cx="8.2" cy="12" r="1.1" fill="#E5F8FD" /><circle cx="12" cy="12" r="1.1" fill="#E5F8FD" /><circle cx="15.8" cy="12" r="1.1" fill="#E5F8FD" /></>,
+    pending: <><circle cx="12" cy="12" r="10" fill="currentColor" /><circle cx="12" cy="12" r="7.2" fill="#e5f6e9" /><path d="M11 7h2v5.3l3.3 2-1 1.7-4.3-2.7z" fill="currentColor" /></>,
+    pay: <><rect x="3" y="5" width="18" height="14" rx="3" fill="currentColor" /><rect x="5" y="8" width="14" height="2.2" rx="1" fill="#bdf4ce" /><text x="8" y="16" fill="#FFFFFF" fontSize="7" fontWeight="800">₹</text></>,
+    remind: <><path d="M12 3a9 9 0 0 0-7.6 13.8L3 21l4.3-1.4A9 9 0 1 0 12 3z" fill="currentColor" /><circle cx="8.2" cy="12" r="1.1" fill="#e5f6e9" /><circle cx="12" cy="12" r="1.1" fill="#e5f6e9" /><circle cx="15.8" cy="12" r="1.1" fill="#e5f6e9" /></>,
     add: <><rect x="10" y="3" width="4" height="18" rx="2" fill="currentColor" /><rect x="3" y="10" width="18" height="4" rx="2" fill="currentColor" /></>,
-    book: <><rect x="4" y="3" width="16" height="18" rx="2" fill="currentColor" /><rect x="7" y="6" width="10" height="2.5" rx="1" fill="#E5F8FD" /><rect x="7" y="11" width="10" height="1.7" rx=".8" fill="#E5F8FD" /><rect x="7" y="15" width="7" height="1.7" rx=".8" fill="#E5F8FD" /></>,
+    book: <><rect x="4" y="3" width="16" height="18" rx="2" fill="currentColor" /><rect x="7" y="6" width="10" height="2.5" rx="1" fill="#e5f6e9" /><rect x="7" y="11" width="10" height="1.7" rx=".8" fill="#e5f6e9" /><rect x="7" y="15" width="7" height="1.7" rx=".8" fill="#e5f6e9" /></>,
     limit: <><rect x="4" y="13" width="4" height="7" rx="1" fill="currentColor" /><rect x="10" y="9" width="4" height="11" rx="1" fill="currentColor" /><rect x="16" y="4" width="4" height="16" rx="1" fill="currentColor" /><rect x="3" y="20" width="18" height="1.5" rx=".7" fill="currentColor" /></>,
     repeat: <><path d="M20 5v6h-6l2.2-2.2A6.5 6.5 0 0 0 5.5 11H3a9 9 0 0 1 15-4.1zM4 19v-6h6l-2.2 2.2A6.5 6.5 0 0 0 18.5 13H21a9 9 0 0 1-15 4.1z" fill="currentColor" /></>,
-    goal: <><circle cx="12" cy="12" r="10" fill="currentColor" /><circle cx="12" cy="12" r="6.7" fill="#E5F8FD" /><circle cx="12" cy="12" r="3.5" fill="currentColor" /><circle cx="12" cy="12" r="1.2" fill="#E5F8FD" /></>,
+    goal: <><circle cx="12" cy="12" r="10" fill="currentColor" /><circle cx="12" cy="12" r="6.7" fill="#e5f6e9" /><circle cx="12" cy="12" r="3.5" fill="currentColor" /><circle cx="12" cy="12" r="1.2" fill="#e5f6e9" /></>,
     categories: <><rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor" /><rect x="13" y="3" width="8" height="8" rx="2" fill="currentColor" /><rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor" /><rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor" /></>,
-    calculator: <><rect x="5" y="2" width="14" height="20" rx="3" fill="currentColor" /><rect x="8" y="5" width="8" height="3" rx="1" fill="#8FE2F5" /><g fill="#FFFFFF"><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="16" r="1"/><circle cx="15" cy="16" r="1"/></g></>,
+    calculator: <><rect x="5" y="2" width="14" height="20" rx="3" fill="currentColor" /><rect x="8" y="5" width="8" height="3" rx="1" fill="#bdf4ce" /><g fill="#FFFFFF"><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="16" r="1"/><circle cx="15" cy="16" r="1"/></g></>,
     gst: <><circle cx="7" cy="7" r="3.2" fill="currentColor" /><circle cx="17" cy="17" r="3.2" fill="currentColor" /><path d="M5 19 19 5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></>,
     emi: <><rect x="3" y="16" width="4" height="5" rx="1" fill="currentColor" /><rect x="10" y="11" width="4" height="10" rx="1" fill="currentColor" /><rect x="17" y="5" width="4" height="16" rx="1" fill="currentColor" /><path d="m4 13 6-5 4 2 6-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></>,
     tip: <><path d="m12 2.5 3 6.1 6.7 1-4.8 4.7L18 21l-6-3.2L6 21l1.1-6.7-4.8-4.7 6.7-1z" fill="currentColor" /></>,

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useMatch } from "react-router-dom";
 import { api, getCurrentUserId } from "../api/client";
 import type { User } from "../api/types";
+import { AppIcon } from "./AppIcon";
 
 export function Layout() {
   const nestedGroupMatch = useMatch("/groups/:groupId/*");
@@ -22,17 +23,23 @@ export function Layout() {
   return (
     <div className={`app-shell paytm-shell ${groupId ? "has-group-nav" : ""}`}>
       <nav className="paytm-rail" aria-label="Main sections">
-        <Link to="/home" className="paytm-rail-brand"><img src="/splitter-brand-v2.svg" alt="" /><span>Expense Splitter</span></Link>
-        <NavLink to="/home" end><span aria-hidden="true">⌂</span>Home</NavLink>
-        <NavLink to="/groups"><span aria-hidden="true">◉</span>Split Groups</NavLink>
-        <NavLink to="/money"><span aria-hidden="true">₹</span>My Money</NavLink>
+        <Link to="/home" className="paytm-rail-brand"><img src="/splitter-brand-v3.svg" alt="" /><span>Expense Splitter</span></Link>
+        <span className="workspace-label">Workspace</span>
+        <NavLink to="/home" end><span><AppIcon name="home" /></span>Home</NavLink>
+        <NavLink to="/groups"><span><AppIcon name="groups" /></span>Split Groups</NavLink>
+        <NavLink to="/money"><span><AppIcon name="money" /></span>My Money</NavLink>
+        <NavLink to="/scan"><span><AppIcon name="scan" /></span>Scan &amp; Pay</NavLink>
+        <NavLink to="/tools"><span><AppIcon name="tools" /></span>Tools</NavLink>
+        <span className="workspace-label workspace-label-secondary">Preferences</span>
+        <NavLink to="/account"><span><AppIcon name="account" /></span>Account</NavLink>
       </nav>
       <div className="paytm-main-column">
         <header className="topbar paytm-topbar">
-          <Link className="paytm-greeting" to="/home">
+          <Link className="mobile-brand" to="/home"><img src="/splitter-brand-v3.svg" alt="" /><strong>Expense Splitter</strong></Link>
+          <div className="paytm-greeting">
             <span className="header-avatar" aria-hidden="true">{initials}</span>
-            <span><strong>Hi, {firstName}</strong><small>Guest Mode <i>·</i> Temp ID</small></span>
-          </Link>
+            <span><strong>{firstName}’s workspace</strong><small>Personal account</small></span>
+          </div>
           <div className="header-profile-actions">
             <Link className="header-icon-link" to="/money" aria-label="Search spending" title="Search spending">
               <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
@@ -45,11 +52,12 @@ export function Layout() {
         <main className="page-shell"><Outlet /></main>
       </div>
       {!isWelcome ? <nav className="bottom-nav module-nav paytm-bottom-nav" aria-label="Main sections">
-        <NavLink className="bottom-nav-item" to="/home" end aria-label="Home"><span className="paytm-nav-icon" aria-hidden="true">⌂</span><span>Home</span></NavLink>
-        <NavLink className="bottom-nav-item" to="/groups" aria-label="Split Groups"><span className="paytm-nav-icon" aria-hidden="true">◉</span><span>Groups</span></NavLink>
-        <NavLink className="bottom-nav-item" to="/money" aria-label="My Money"><span className="paytm-nav-icon" aria-hidden="true">₹</span><span>My Money</span></NavLink>
+        <NavLink className="bottom-nav-item" to="/home" end aria-label="Home"><span className="paytm-nav-icon"><AppIcon name="home" /></span><span>Home</span></NavLink>
+        <NavLink className="bottom-nav-item" to="/groups" aria-label="Split Groups"><span className="paytm-nav-icon"><AppIcon name="groups" /></span><span>Groups</span></NavLink>
+        <NavLink className="bottom-nav-item" to="/money" aria-label="My Money"><span className="paytm-nav-icon"><AppIcon name="money" /></span><span>My Money</span></NavLink>
+        <NavLink className="bottom-nav-item" to="/scan" aria-label="Scan and Pay"><span className="paytm-nav-icon"><AppIcon name="scan" /></span><span>Scan</span></NavLink>
       </nav> : null}
-      <button className="paytm-add-fab" type="button" onClick={() => setShowAddSheet(true)}><span aria-hidden="true">＋</span> Add Expense / Split</button>
+      <button className="paytm-add-fab" type="button" aria-label="Add expense" onClick={() => setShowAddSheet(true)}><span aria-hidden="true">＋</span><span className="fab-label">Add expense</span></button>
       {showAddSheet ? <div className="paytm-sheet-backdrop" role="presentation" onClick={() => setShowAddSheet(false)}>
         <section className="paytm-add-sheet" role="dialog" aria-modal="true" aria-labelledby="paytm-add-title" onClick={(event) => event.stopPropagation()}>
           <div className="paytm-sheet-handle" aria-hidden="true" />

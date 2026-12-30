@@ -21,12 +21,12 @@ export function ScanPayCard() {
 
   return <section className="scan-pay-card" aria-label="Payment shortcuts">
     <Link className="scan-pay-art" to="/scan">
-      <svg className="scan-pay-waves" viewBox="0 0 360 170" preserveAspectRatio="none" aria-hidden="true">
-        {Array.from({ length: 13 }, (_, index) => <path key={index} d={`M ${index * 9 - 70} -20 Q ${index * 5 + 5} 100 155 145 T 400 ${index * 10 + 20}`} />)}
+      <span className="scan-pay-caption"><small>PAYMENTS</small><strong>Scan &amp; Pay</strong><span>Scan a UPI QR to make a payment</span><b>Open scanner <i aria-hidden="true">↗</i></b></span>
+      <svg className="scan-pay-illustration" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+        <rect x="13" y="13" width="114" height="114" rx="24" fill="#BDF4CE" fillOpacity=".12" />
+        <path d="M48 31H35a4 4 0 0 0-4 4v13m61-17h13a4 4 0 0 1 4 4v13m-78 44v13a4 4 0 0 0 4 4h13m44 0h13a4 4 0 0 0 4-4V92" stroke="#BDF4CE" strokeWidth="4" strokeLinecap="round" />
+        <g fill="#BDF4CE"><path d="M46 46h19v19H46zm5 5v9h9v-9zm24-5h19v19H75zm5 5v9h9v-9zM46 75h19v19H46zm5 5v9h9v-9z" fillRule="evenodd"/><path d="M75 75h9v9h-9zm14 0h5v9h-5zm-14 14h9v5h-9zm14-5h5v10h-5z"/></g>
       </svg>
-      <span className="scan-pay-tile" aria-hidden="true"><span>SCAN</span><em>&amp; pay</em></span>
-      <span className="scan-pay-caption"><strong>Scan &amp; Pay</strong><small>Open camera to scan a UPI QR</small></span>
-      <span className="scan-pay-arrow" aria-hidden="true">→</span>
     </Link>
     <div className="scan-pay-actions">
       <button type="button" onClick={() => void showQr()}><span aria-hidden="true">▦</span> Your QR</button>

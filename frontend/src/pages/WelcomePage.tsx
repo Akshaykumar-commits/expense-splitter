@@ -10,7 +10,7 @@ export function WelcomePage() {
     navigate("/home", { replace: true });
   }
   return <main className="narrow welcome-page">
-    <img className="welcome-brand-mark" src="/splitter-brand-v2.svg" alt="" />
+    <img className="welcome-brand-mark" src="/splitter-brand-v3.svg" alt="" />
     <p className="eyebrow">A clearer way to keep track</p>
     <h1>Welcome to Expense Splitter</h1>
     <div className="welcome-cards">
