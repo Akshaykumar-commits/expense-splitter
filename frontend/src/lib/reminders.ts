@@ -25,10 +25,10 @@ export function buildReminderItems(input: ReminderInputs): ReminderItem[] {
     messages.push({ id: `bill-${bill.id}`, message: `${bill.name} ${due}: ${formatPaise(bill.amountPaise)}.`, action: "View repeat bills", to: "/money/recurring" });
   }
   if (input.survival?.calculation?.status === "RUN_OUT") {
-    messages.push({ id: "survival", message: "Your money may run out before your next allowance.", action: "Review survival plan", to: "/money", focus: "survival" });
+    messages.push({ id: "survival", message: "Your money may run out before your next allowance.", action: "Review survival plan", to: "/money/view/survival" });
   }
   if (input.smartBudget?.status === "OVER" && input.smartBudget.remainingPaise !== null) {
-    messages.push({ id: "budget", message: `You are ${formatPaise(Math.abs(input.smartBudget.remainingPaise))} over this month's budget.`, action: "Review budget", to: "/money", focus: "budget" });
+    messages.push({ id: "budget", message: `You are ${formatPaise(Math.abs(input.smartBudget.remainingPaise))} over this month's budget.`, action: "Review budget", to: "/money/view/daily-limit" });
   }
   for (const goal of input.goals) {
     if (goal.daysLeft === null || goal.daysLeft < 0 || goal.daysLeft > 14) continue;

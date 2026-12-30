@@ -128,6 +128,10 @@ export function HomePage() {
     <section className="home-page home-dashboard">
       <p className="eyebrow paytm-home-eyebrow">Your money, your way</p>
       <h1 className="paytm-home-title">A little more in control.</h1>
+      <Link className="scan-home-banner" to="/scan">
+        <span className="scan-home-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5M7 12h10" /></svg></span>
+        <span><strong>Scan to pay</strong><small>Scan or upload a UPI QR code</small></span><span aria-hidden="true">→</span>
+      </Link>
 
       <section className="paytm-dashboard-hero" aria-label="Your money summary">
         <article className="paytm-hero-money">
@@ -147,7 +151,7 @@ export function HomePage() {
             <div className="paytm-split-pair"><span>Owed to you</span><strong className="paytm-positive">{formatPaise(splitTotal.data?.owedPaise ?? 0)}</strong></div>
             <div className="paytm-split-pair"><span>You owe</span><strong className="paytm-negative">{formatPaise(splitTotal.data?.owesPaise ?? 0)}</strong></div>
             <Link to="/groups" className="paytm-text-link">See groups <span aria-hidden="true">→</span></Link>
-            <Link to="/money" className="paytm-survival-link"><span>Survival Mode</span><span className={`paytm-toggle ${survival.data?.plan ? "is-on" : ""}`} aria-hidden="true"><i /></span></Link>
+            <Link to="/money/view/survival" className="paytm-survival-link"><span>Survival Mode</span><span className={`paytm-toggle ${survival.data?.plan ? "is-on" : ""}`} aria-hidden="true"><i /></span></Link>
           </>}
         </article>
       </section>
@@ -319,12 +323,12 @@ function PaytmServiceHub() {
   ];
   const moneyItems: ServiceItem[] = [
     { label: "Add Expense", to: "/money", icon: "add", state: { openAddExpense: true } },
-    { label: "Passbook", to: "/money", icon: "book" },
-    { label: "Daily Limit", to: "/money", icon: "limit" },
-    { label: "Survival Mode", to: "/money", icon: "repeat" },
+    { label: "Passbook", to: "/money/view/passbook", icon: "book" },
+    { label: "Daily Limit", to: "/money/view/daily-limit", icon: "limit" },
+    { label: "Survival Mode", to: "/money/view/survival", icon: "repeat" },
     { label: "Recurring", to: "/money/recurring", icon: "repeat" },
     { label: "Savings Goal", to: "/goals", icon: "goal" },
-    { label: "Categories", to: "/money", icon: "categories" },
+    { label: "Categories", to: "/money/view/categories", icon: "categories" },
   ];
   const tools: ServiceItem[] = [
     { label: "Calculator", to: "/tools/calculator", icon: "calculator" },

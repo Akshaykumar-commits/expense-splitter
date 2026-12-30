@@ -1712,3 +1712,10 @@ body .welcome-page .welcome-card > span { color: #002970; background: #E5F8FD; }
 .upi-help summary { cursor: pointer; color: #005b9a; }
 .upi-help svg { display: block; margin-top: 10px; background: white; border-radius: 8px; }
 .upi-help p { margin: 8px 0; }
+.scan-home-banner { display: flex; align-items: center; gap: 14px; padding: 15px 18px; margin: 12px 0 18px; border-radius: 18px; background: #002970; color: white; text-decoration: none; }
+.scan-home-banner > span:nth-child(2) { display: grid; flex: 1; gap: 3px; }
+.scan-home-banner strong { font-size: 1.1rem; color: white; }
+.scan-home-banner small { color: #d4e9ff; }
+.scan-home-icon { display: grid; place-items: center; width: 46px; height: 46px; flex: 0 0 46px; border-radius: 13px; background: #68e4d4; color: #002970; }
+.scan-home-icon svg { width: 26px; height: 26px; }
+.scan-video { width: min(100%, 480px); max-height: 55vh; border-radius: 14px; background: #14243a; }

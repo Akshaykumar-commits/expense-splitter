@@ -21,6 +21,8 @@ import { ConverterToolPage } from "./pages/ConverterToolPage";
 import { RecurringPage } from "./pages/RecurringPage";
 import { SavingsGoalsPage } from "./pages/SavingsGoalsPage";
 import { SplitServicePage } from "./pages/SplitServicePage";
+import { ScanPaymentPage } from "./pages/ScanPaymentPage";
+import { MoneyServicePage } from "./pages/MoneyServicePage";
 
 function EntryRedirect() {
   return <Navigate to={localStorage.getItem("expense-splitter-welcome-seen") ? "/home" : "/welcome"} replace />;
@@ -44,6 +46,8 @@ export function App() {
             <Route path="/home" element={<HomePage />} />
             <Route path="/money" element={<MoneyPage />} />
             <Route path="/money/recurring" element={<RecurringPage />} />
+            <Route path="/money/view/:view" element={<MoneyServicePage />} />
+            <Route path="/scan" element={<ScanPaymentPage />} />
             <Route path="/goals" element={<SavingsGoalsPage />} />
             <Route path="/tools" element={<ToolsPage />} />
             <Route path="/tools/calculator" element={<CalculatorToolPage />} />
