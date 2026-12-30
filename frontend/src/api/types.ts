@@ -4,6 +4,7 @@ export interface User {
   email: string;
   phone: string | null;
   upiId: string | null;
+  profilePhoto?: string | null;
   createdAt: string;
 }
 

@@ -6,7 +6,7 @@ import { createUserSchema, lookupUserQuerySchema, updateUserSchema } from "../sc
 
 export const usersRouter = Router();
 
-const userFields = { id: true, name: true, email: true, phone: true, upiId: true, createdAt: true } as const;
+const userFields = { id: true, name: true, email: true, phone: true, upiId: true, profilePhoto: true, createdAt: true } as const;
 
 usersRouter.post("/", async (request, response) => {
   const body = createUserSchema.parse(request.body);
@@ -46,6 +46,7 @@ usersRouter.patch("/me", async (request, response) => {
       ...(body.name !== undefined ? { name: body.name } : {}),
       ...(body.phone !== undefined ? { phone: body.phone } : {}),
       ...(body.upiId !== undefined ? { upiId: body.upiId } : {}),
+      ...(body.profilePhoto !== undefined ? { profilePhoto: body.profilePhoto } : {}),
     },
     select: userFields,
   });

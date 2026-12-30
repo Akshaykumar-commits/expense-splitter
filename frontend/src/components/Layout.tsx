@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useMatch } from "react-router-dom";
 import { api, getCurrentUserId } from "../api/client";
 import type { User } from "../api/types";
 import { AppIcon } from "./AppIcon";
+import { ProfileAvatar } from "./ProfileAvatar";
 
 export function Layout() {
   const nestedGroupMatch = useMatch("/groups/:groupId/*");
@@ -16,10 +17,12 @@ export function Layout() {
   useEffect(() => {
     if (!getCurrentUserId()) return;
     void api.getMe().then(setUser).catch(() => setUser(null));
+    const update = (event: Event) => setUser((event as CustomEvent<User>).detail);
+    window.addEventListener("expense-profile-updated", update);
+    return () => window.removeEventListener("expense-profile-updated", update);
   }, []);
 
   const firstName = user?.name.trim().split(/\s+/)[0] || "there";
-  const initials = user?.name.trim().split(/\s+/).slice(0, 2).map((part) => part.charAt(0).toUpperCase()).join("") || "ES";
   return (
     <div className={`app-shell paytm-shell ${groupId ? "has-group-nav" : ""}`}>
       <nav className="paytm-rail" aria-label="Main sections">
@@ -37,7 +40,7 @@ export function Layout() {
         <header className="topbar paytm-topbar">
           <Link className="mobile-brand" to="/home"><img src="/splitter-brand-v3.svg" alt="" /><strong>Expense Splitter</strong></Link>
           <div className="paytm-greeting">
-            <span className="header-avatar" aria-hidden="true">{initials}</span>
+            <ProfileAvatar className="header-avatar" name={user?.name ?? "ES"} photo={user?.profilePhoto} />
             <span><strong>{firstName}’s workspace</strong><small>Personal account</small></span>
           </div>
           <div className="header-profile-actions">
@@ -45,7 +48,7 @@ export function Layout() {
               <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
             </Link>
             <Link className="header-icon-link account-gear-link" to="/account" aria-label="Account settings" title="Account settings">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1.9-1.2 2.1-1.3-.5a7 7 0 0 1-1.5.9l-.2 1.4h-2.5l-.3-1.4a7 7 0 0 1-1.5-.9l-1.3.5-1.2-2.1 1.1-.9a6 6 0 0 1 0-1.8l-1.1-.9 1.2-2.1 1.3.5a7 7 0 0 1 1.5-.9l.3-1.4h2.5l.2 1.4a7 7 0 0 1 1.5.9l1.3-.5 1.2 2.1-1.1.9a6 6 0 0 1-.1 1.7Z" transform="translate(-2 -2)"/></svg>
+              {user?.profilePhoto ? <img className="header-profile-photo" src={user.profilePhoto} alt="" /> : <AppIcon name="account" />}
             </Link>
           </div>
         </header>

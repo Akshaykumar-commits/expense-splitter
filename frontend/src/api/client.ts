@@ -70,7 +70,7 @@ export const api = {
   getMe(): Promise<User> {
     return apiRequest("/api/users/me");
   },
-  updateMe(input: { name?: string; phone?: string | null; upiId?: string | null }): Promise<User> {
+  updateMe(input: { name?: string; phone?: string | null; upiId?: string | null; profilePhoto?: string | null }): Promise<User> {
     return apiRequest("/api/users/me", { method: "PATCH", body: jsonBody(input) });
   },
   lookupUser(email: string): Promise<PublicUser> {

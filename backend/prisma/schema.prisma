@@ -37,6 +37,7 @@ model User {
   email             String             @unique
   phone             String?
   upiId             String?
+  profilePhoto      String?
   createdAt         DateTime           @default(now())
   createdGroups     Group[]            @relation("GroupCreator")
   memberships       GroupMember[]

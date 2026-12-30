@@ -4,7 +4,7 @@ import { AppError } from "../lib/errors.js";
 import { prisma } from "../lib/prisma.js";
 import { z } from "zod";
 
-export type CurrentUser = Pick<User, "id" | "name" | "email" | "phone" | "upiId" | "createdAt">;
+export type CurrentUser = Pick<User, "id" | "name" | "email" | "phone" | "upiId" | "profilePhoto" | "createdAt">;
 
 declare global {
   namespace Express {
@@ -22,7 +22,7 @@ export async function requireUser(request: Request, _response: Response, next: N
     if (!z.string().uuid().safeParse(userId).success) throw new AppError(401, "Unknown user");
     const user = await prisma.user.findUnique({
       where: { id: userId },
-      select: { id: true, name: true, email: true, phone: true, upiId: true, createdAt: true },
+      select: { id: true, name: true, email: true, phone: true, upiId: true, profilePhoto: true, createdAt: true },
     });
     if (!user) throw new AppError(401, "Unknown user");
     request.currentUser = user;

@@ -1,4 +1,6 @@
 import { getInstallPrompt, isInstalledApp, requestInstall, subscribeToInstall } from "../lib/installApp";
+import { ProfileAvatar } from "../components/ProfileAvatar";
+import { prepareProfilePhoto } from "../lib/profilePhoto";
 import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import type { User, PersonalExpense } from "../api/types";
 import { api } from "../api/client";
@@ -12,7 +14,6 @@ import { clearCurrentUserId } from "../api/client";
 import { useNavigate } from "react-router-dom";
 
 function monthKey(date: Date): string { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`; }
-function initials(name: string): string { return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0] ?? "").join("").toUpperCase(); }
 function monthKeys(from: Date, to: Date): string[] {
   const result: string[] = [];
   const cursor = new Date(from.getFullYear(), from.getMonth(), 1);
@@ -72,9 +73,22 @@ export function AccountPage() {
     event.preventDefault(); setBusy(true); setError(null);
     try {
       const updated = await api.updateMe({ name: name.trim(), phone: phone.trim() || null, upiId: upiId.trim() || null });
-      setUser(updated); showToast("Saved");
+      setUser(updated); window.dispatchEvent(new CustomEvent("expense-profile-updated", { detail: updated })); showToast("Saved");
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Could not save account"); }
     finally { setBusy(false); }
+  }
+
+  async function savePhoto(file: File | null) {
+    setBusy(true); setError(null);
+    try {
+      const profilePhoto = file ? await prepareProfilePhoto(file) : null;
+      const updated = await api.updateMe({ profilePhoto });
+      setUser(updated);
+      window.dispatchEvent(new CustomEvent("expense-profile-updated", { detail: updated }));
+      showToast(file ? "Profile photo saved" : "Profile photo removed");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not save profile photo");
+    } finally { setBusy(false); }
   }
 
   async function exportAll() {
@@ -117,7 +131,17 @@ export function AccountPage() {
 
   return <section className="account-page">
     <p className="eyebrow">Your details, kept private</p><h1>Account</h1>
-    {user ? <section className="panel account-profile-card"><div className="account-profile-summary"><span className="account-avatar" aria-hidden="true">{initials(user.name)}</span><span><strong>{user.name}</strong><small>{user.email}</small></span></div><h2>Your details</h2><form className="form-grid" onSubmit={(event) => void saveProfile(event)}>
+    {user ? <section className="panel account-profile-card"><div className="account-profile-summary"><ProfileAvatar className="account-avatar" name={user.name} photo={user.profilePhoto} /><span><strong>{user.name}</strong><small>{user.email}</small></span></div>
+      <section className="profile-photo-editor">
+        <h2>Profile photo</h2><p className="muted">Choose a JPG, PNG or WebP photo up to 8 MB. It will be cropped to a square.</p>
+        <div className="profile-photo-actions">
+          <label className="button button-secondary photo-picker">Choose photo<input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={(event) => {
+            const file = event.target.files?.[0]; if (file) void savePhoto(file); event.target.value = "";
+          }} /></label>
+          {user.profilePhoto ? <button className="button button-secondary" type="button" disabled={busy} onClick={() => void savePhoto(null)}>Remove photo</button> : null}
+        </div>
+      </section>
+      <h2>Your details</h2><form className="form-grid" onSubmit={(event) => void saveProfile(event)}>
       <Field label="Name"><input className="input" required value={name} onChange={(event) => setName(event.target.value)} /></Field>
       <Field label="Email"><input className="input" value={user.email} readOnly /></Field>
       <Field label="Phone (optional)"><input className="input" value={phone} onChange={(event) => setPhone(event.target.value)} /></Field>
