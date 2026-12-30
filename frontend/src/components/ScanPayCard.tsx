@@ -30,7 +30,7 @@ export function ScanPayCard() {
     </Link>
     <div className="scan-pay-actions">
       <button type="button" onClick={() => void showQr()}><span aria-hidden="true">▦</span> Your QR</button>
-      <Link to="/groups"><span aria-hidden="true">◉</span> Split balance</Link>
+      <Link to="/split/pay"><span aria-hidden="true">₹</span> Enter UPI ID</Link>
     </div>
     {qrOpen ? <div className="scan-qr-overlay" onClick={() => setQrOpen(false)}>
       <section className="scan-qr-dialog" role="dialog" aria-modal="true" aria-label="Your payment QR" onClick={(event) => event.stopPropagation()}>

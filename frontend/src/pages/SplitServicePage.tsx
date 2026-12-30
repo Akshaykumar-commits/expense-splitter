@@ -11,6 +11,7 @@ import { formatPaise } from "../lib/money";
 import { buildWhatsAppMessage } from "../lib/phase2";
 
 const services = {
+  expense: { title: "Split an expense", description: "Choose a group, then select equal, exact or percentage shares." },
   equal: { title: "Split equally", description: "Divide a bill evenly among the people you select." },
   exact: { title: "Split by exact amount", description: "Enter a separate rupee amount for each person." },
   percentage: { title: "Split by percentage", description: "Assign percentages that add up to 100%." },
@@ -38,7 +39,7 @@ export function SplitServicePage() {
   const { showToast } = useToast();
   const userId = getCurrentUserId();
   const validService = Object.prototype.hasOwnProperty.call(services, service) ? service as Service : null;
-  const isSplit = validService === "equal" || validService === "exact" || validService === "percentage";
+  const isSplit = validService === "expense" || validService === "equal" || validService === "exact" || validService === "percentage";
 
   useEffect(() => {
     let active = true;
@@ -112,8 +113,8 @@ export function SplitServicePage() {
       {!groupsLoading && groups.length === 0 ? <p>No groups yet. <Link to="/groups#create-group">Create a group</Link> to continue.</p> : null}
       <ErrorMessage message={error} />
       {isSplit && selectedGroup ? <div className="split-service-action">
-        <p>Start a {services[validService].title.toLowerCase()} expense in {selectedGroup.name}.</p>
-        <Link className="button button-primary" to={`/groups/${encodeURIComponent(groupId)}/expenses/new?split=${validService}`}>Enter expense details</Link>
+        <p>Start an expense in {selectedGroup.name}. Choose the split type in the expense form.</p>
+        <Link className="button button-primary" to={`/groups/${encodeURIComponent(groupId)}/expenses/new?split=${validService === "expense" ? "equal" : validService}`}>Enter expense details</Link>
       </div> : null}
       {!isSplit && groupId ? detailsLoading ? <Loading label="Loading group details…" /> : group && balances ? <>
         <h2>{group.name}</h2>

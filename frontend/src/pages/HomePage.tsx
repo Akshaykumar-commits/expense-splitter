@@ -111,20 +111,6 @@ export function HomePage() {
       return `${categoryColors[category]} ${start}% ${categoryOffset}%`;
     }).join(", ")})`
     : "conic-gradient(#26304f 0 100%)";
-  const budgetBanter = summary.data?.budget
-    ? summary.data.budget.remainingPaise < 0
-      ? "Your budget has left the chat. It said it needs space."
-      : summary.data.budget.remainingPaise === 0
-        ? "Budget: fully booked. Your wallet: please respect the boundaries."
-        : summary.data.budget.remainingPaise < summary.data.budget.limitPaise * 0.2
-          ? "Final-boss-level budget management from here on. You’ve got this."
-          : "Still under budget. Being responsible looks suspiciously good on you."
-    : "No budget set. Financially mysterious. A little chaotic. Respect.";
-  const topCategory = categoryRows[0]?.[0];
-  const categoryBanter = topCategory
-    ? `${categoryName(topCategory)} is leading the plot at ${formatPaise(categoryRows[0]?.[1] ?? 0)}. The receipts have spoken.`
-    : "No spending to roast yet. Suspiciously responsible behavior.";
-  const splitNetPaise = (splitTotal.data?.owedPaise ?? 0) - (splitTotal.data?.owesPaise ?? 0);
   return (
     <section className="home-page home-dashboard">
       <p className="eyebrow paytm-home-eyebrow">Your money, your way</p>
@@ -171,42 +157,6 @@ export function HomePage() {
         </div>}
       </section>
 
-      {summary.data ? <section className="home-fun-grid" aria-label="Your monthly money mood">
-        <article className="home-fun-card fun-budget-card">
-          <span className="fun-card-kicker"><span className="fun-spark" aria-hidden="true">✦</span> Vibe check</span>
-          <h2>The budget has thoughts</h2>
-          <p>{budgetBanter}</p>
-          <span className="fun-card-orbit" aria-hidden="true">01</span>
-        </article>
-        <article className="home-fun-card fun-category-card">
-          <span className="fun-card-kicker"><span className="fun-spark" aria-hidden="true">↗</span> Gentle side-eye</span>
-          <h2>Your spending plot twist</h2>
-          <p>{categoryBanter}</p>
-          <span className="fun-card-orbit" aria-hidden="true">02</span>
-        </article>
-      </section> : null}
-
-      {survival.loading ? <section className="panel home-dashboard-card"><Skeleton rows={2} /></section> : survival.error ? <section className="panel home-dashboard-card">{sectionError(survival.error)}</section> : survival.data?.plan && survival.data.calculation ? <section className={`panel home-dashboard-card home-survival home-survival-${survival.data.calculation.status.toLowerCase()}`}>
-        <span className="home-card-kicker">Survival</span>
-        <strong className="home-dashboard-amount">{survival.data.calculation.safePerDayPaise === null
-          ? "Allowance arrives today"
-          : `You can spend ${formatPaise(survival.data.calculation.safePerDayPaise)} a day`}</strong>
-      </section> : null}
-
-      {smartBudget.loading ? <section className="panel home-dashboard-card"><Skeleton rows={1} /></section> : smartBudget.error ? <section className="panel home-dashboard-card">{sectionError(smartBudget.error)}</section> : smartBudget.data?.limitPaise !== null && smartBudget.data ? <section className={`panel home-smart-budget home-smart-budget-${smartBudget.data.status.toLowerCase()}`}>
-        {smartBudget.data.dailyAllowancePaise === null
-          ? <strong>No daily amount today.</strong>
-          : <strong>{formatPaise(smartBudget.data.dailyAllowancePaise)} a day for the next {smartBudget.data.daysLeft} days.</strong>}
-      </section> : null}
-
-      {upcoming.loading ? <section className="panel home-dashboard-card"><Skeleton rows={2} /></section> : upcoming.error ? <section className="panel home-dashboard-card">{sectionError(upcoming.error)}</section> : upcoming.data && upcoming.data.items.length > 0 ? <section className="panel home-dashboard-card home-coming-up">
-        <h2>Coming up</h2>
-        {upcoming.data.items.slice(0, 3).map((bill) => <div className="home-bill-row" key={bill.id}>
-          <strong>{bill.name}</strong><span>{formatPaise(bill.amountPaise)}</span>
-          <small>{bill.daysUntilDue === 0 ? "Due today" : `Due in ${bill.daysUntilDue} ${bill.daysUntilDue === 1 ? "day" : "days"}`}</small>
-        </div>)}
-      </section> : null}
-
       {remindersLoading ? <section className="panel home-dashboard-card"><Skeleton rows={2} /></section> : <RemindersCard
         upcoming={upcoming.data}
         survival={survival.data}
@@ -214,22 +164,6 @@ export function HomePage() {
         goals={goals.data ?? []}
         incomplete={remindersIncomplete}
       />}
-
-      {splitTotal.loading ? <section className="panel home-dashboard-card"><Skeleton rows={1} /></section> : splitTotal.error ? <section className="panel home-dashboard-card">{sectionError(splitTotal.error)}</section> : <Link className="panel home-dashboard-card home-split-summary" to="/groups">
-        <span className="home-card-kicker">Split with friends</span>
-        <strong className={splitNetPaise < 0 ? "home-owe" : "home-get"}>
-          {splitNetPaise < 0 ? "You owe " : "You get back "}{formatPaise(Math.abs(splitNetPaise))}
-        </strong>
-        <span className="home-card-arrow" aria-hidden="true">↗</span>
-      </Link>}
-
-      <nav className="home-quick-actions" aria-label="Quick actions">
-        <Link to="/money" state={{ openAddExpense: true }}><span aria-hidden="true">＋</span><strong>Add spending</strong></Link>
-        <Link to="/groups"><span aria-hidden="true">⇄</span><strong>Add expense</strong></Link>
-        <Link to="/money/recurring"><span aria-hidden="true">↻</span><strong>Recurring</strong></Link>
-        <Link to="/goals"><span aria-hidden="true">◎</span><strong>Goals</strong></Link>
-        <Link to="/tools"><span aria-hidden="true">▦</span><strong>Tools</strong></Link>
-      </nav>
 
       <section className="panel home-dashboard-card home-recent" aria-labelledby="home-recent-title">
         <div className="home-section-heading"><h2 id="home-recent-title">Recent</h2><Link to="/money">See all</Link></div>
@@ -239,20 +173,6 @@ export function HomePage() {
         </div>)}
       </section>
 
-      <div className="home-module-grid">
-        <Link className="module-card module-split" to="/groups">
-          <span className="module-icon module-icon-split" aria-hidden="true"><i /><i /><i /></span>
-          <span className="module-card-title">Split with friends</span>
-          <span className="module-card-description">Share group bills and settle up together.</span>
-          <span className="module-card-arrow" aria-hidden="true">↗</span>
-        </Link>
-        <Link className="module-card module-money" to="/money">
-          <span className="module-icon module-icon-money" aria-hidden="true"><i /><i /></span>
-          <span className="module-card-title">My Money</span>
-          <span className="module-card-description">Track your own spending and monthly budget.</span>
-          <span className="module-card-arrow" aria-hidden="true">↗</span>
-        </Link>
-      </div>
     </section>
   );
 }
@@ -299,28 +219,22 @@ function ServiceTile({ item }: { item: ServiceItem }) {
   </Link>;
 }
 
-function ServiceGroup({ title, items, extra = false }: { title: string; items: ServiceItem[]; extra?: boolean }) {
-  const [expanded, setExpanded] = useState(false);
-  const visibleItems = extra && !expanded ? items.slice(0, 4) : items;
+function ServiceGroup({ title, items }: { title: string; items: ServiceItem[] }) {
   return <section className="paytm-service-group">
-    <div className="paytm-service-heading"><h2>{title}</h2>{extra ? <button type="button" onClick={() => setExpanded((value) => !value)}>{expanded ? "Show less" : "View all"} <span aria-hidden="true">⌄</span></button> : null}</div>
-    <div className="paytm-service-grid">{visibleItems.map((item) => <ServiceTile item={item} key={item.label} />)}</div>
+    <div className="paytm-service-heading"><h2>{title}</h2></div>
+    <div className="paytm-service-grid">{items.map((item) => <ServiceTile item={item} key={item.label} />)}</div>
   </section>;
 }
 
 function PaytmServiceHub() {
   const splitItems: ServiceItem[] = [
     { label: "New Group", to: "/groups#create-group", icon: "group" },
-    { label: "Split Equal", to: "/split/equal", icon: "equal" },
-    { label: "Exact Split", to: "/split/exact", icon: "exact" },
-    { label: "% Split", to: "/split/percentage", icon: "percent" },
+    { label: "Split expense", to: "/split/expense", icon: "equal" },
     { label: "Settle Up", to: "/split/settle", icon: "settle" },
-    { label: "Pending", to: "/split/pending", icon: "pending" },
-    { label: "UPI Pay", to: "/split/pay", icon: "pay" },
     { label: "Remind", to: "/split/remind", icon: "remind", badge: "WA", badgeKind: "whatsapp" },
   ];
   const moneyItems: ServiceItem[] = [
-    { label: "Add Expense", to: "/money", icon: "add", state: { openAddExpense: true } },
+    { label: "Add spending", to: "/money", icon: "add", state: { openAddExpense: true } },
     { label: "Passbook", to: "/money/view/passbook", icon: "book" },
     { label: "Daily Limit", to: "/money/view/daily-limit", icon: "limit" },
     { label: "Survival Mode", to: "/money/view/survival", icon: "repeat" },
@@ -328,17 +242,9 @@ function PaytmServiceHub() {
     { label: "Savings Goal", to: "/goals", icon: "goal" },
     { label: "Categories", to: "/money/view/categories", icon: "categories" },
   ];
-  const tools: ServiceItem[] = [
-    { label: "Calculator", to: "/tools/calculator", icon: "calculator" },
-    { label: "GST Calc", to: "/tools/gst", icon: "gst" },
-    { label: "EMI Loan", to: "/tools/emi", icon: "emi" },
-    { label: "Tip Splitter", to: "/tools/bill-split", icon: "tip" },
-    { label: "Currency", to: "/tools/converter", icon: "currency" },
-  ];
   return <section className="paytm-service-hub" aria-label="Services">
-    <div className="paytm-hub-heading"><div><span className="home-card-kicker">Everything in one spot</span><h2>Quick services</h2></div><Link to="/tools">All tools <span aria-hidden="true">→</span></Link></div>
+    <div className="paytm-hub-heading"><div><span className="home-card-kicker">Shortcuts</span><h2>Quick services</h2></div><Link to="/tools">All tools <span aria-hidden="true">→</span></Link></div>
     <ServiceGroup title="Split & Settle" items={splitItems} />
-    <ServiceGroup title="My Money & Student Tools" items={moneyItems} extra />
-    <ServiceGroup title="Financial Calculators" items={tools} />
+    <ServiceGroup title="My Money" items={moneyItems} />
   </section>;
 }
