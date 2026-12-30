@@ -124,6 +124,7 @@ export function AccountPage() {
       <Field label="Email"><input className="input" value={user.email} readOnly /></Field>
       <Field label="Phone (optional)"><input className="input" value={phone} onChange={(event) => setPhone(event.target.value)} /></Field>
       <Field label="UPI ID (optional)"><input className="input" value={upiId} onChange={(event) => setUpiId(event.target.value)} placeholder="name@bank" /></Field>
+      <p className="muted">To receive settlements, enter the UPI ID linked to your bank account in your UPI app.</p>
       <Button type="submit" disabled={busy}>Save details</Button>
     </form></section> : null}
     <ErrorMessage message={error} />

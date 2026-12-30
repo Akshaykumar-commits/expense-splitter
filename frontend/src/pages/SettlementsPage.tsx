@@ -7,7 +7,7 @@ import { ErrorMessage } from "../components/ErrorMessage";
 import { Skeleton } from "../components/Skeleton";
 import { useToast } from "../components/Toast";
 import { formatPaise } from "../lib/money";
-import { buildUpiLink } from "../lib/phase2";
+import { UpiPayment } from "../components/UpiPayment";
 
 export function SettlementsPage() {
   const { showToast } = useToast();
@@ -79,8 +79,8 @@ export function SettlementsPage() {
                     const payee = group?.members?.find((member) => member.userId === settlement.toUserId)?.user;
                     const note = settlement.note ?? `${group?.name ?? "Group"} settlement`;
                     return payee?.upiId
-                      ? <><a className="button button-primary" href={buildUpiLink({ upiId: payee.upiId, payeeName: payee.name, amountPaise: settlement.amountPaise, note })}>Pay with UPI</a><button className="text-button copy-upi" type="button" onClick={() => void navigator.clipboard.writeText(buildUpiLink({ upiId: payee.upiId!, payeeName: payee.name, amountPaise: settlement.amountPaise, note })).then(() => showToast("Copied"))}>Copy link</button></>
-                      : <><button className="button button-secondary" type="button" disabled>Pay with UPI</button><Link className="add-upi-link" to="/account">Add UPI ID to pay</Link></>;
+                      ? <UpiPayment details={{ upiId: payee.upiId, payeeName: payee.name, amountPaise: settlement.amountPaise, note }} />
+                      : <span className="payment-hint">Recipient needs to add their UPI ID in Account.</span>;
                   })() : null}
                 </div>
               </article>;

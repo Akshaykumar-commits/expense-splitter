@@ -1,3 +1,4 @@
+import { UpiPayment } from "../components/UpiPayment";
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api, getCurrentUserId } from "../api/client";
@@ -6,7 +7,7 @@ import { ErrorMessage } from "../components/ErrorMessage";
 import { Loading } from "../components/Loading";
 import { useToast } from "../components/Toast";
 import { formatPaise } from "../lib/money";
-import { buildUpiLink, buildWhatsAppMessage } from "../lib/phase2";
+import { buildWhatsAppMessage } from "../lib/phase2";
 
 const services = {
   equal: { title: "Split equally", description: "Divide a bill evenly among the people you select." },
@@ -23,8 +24,8 @@ type Service = keyof typeof services;
 export function SplitServicePage() {
   const { service = "" } = useParams();
   const [params, setParams] = useSearchParams();
-  const groupId = params.get("group") ?? "";
   const [groups, setGroups] = useState<Group[]>([]);
+  const groupId = params.get("group") ?? (service === "pay" && groups.length === 1 ? groups[0]?.id ?? "" : "");
   const [group, setGroup] = useState<Group | null>(null);
   const [balances, setBalances] = useState<GroupBalances | null>(null);
   const [settlements, setSettlements] = useState<Settlement[]>([]);
@@ -147,7 +148,7 @@ export function SplitServicePage() {
             const upiId = group.members?.find((member) => member.userId === payment.toUserId)?.user.upiId;
             return <div className="split-service-row" key={payment.toUserId}>
               <span>Pay {name(payment.toUserId)} <strong>{formatPaise(payment.amountPaise)}</strong></span>
-              {upiId ? <a className="button button-primary" href={buildUpiLink({ upiId, payeeName: name(payment.toUserId), amountPaise: payment.amountPaise, note: `${group.name} settlement` })}>Open UPI app</a> : <span className="muted">Recipient has no UPI ID</span>}
+              {upiId ? <UpiPayment details={{ upiId, payeeName: name(payment.toUserId), amountPaise: payment.amountPaise, note: `${group.name} settlement` }} /> : <span className="muted">Recipient has no UPI ID</span>}
             </div>;
           })}
           <Link to={`/groups/${groupId}/settlements`}>Manage settlements</Link>

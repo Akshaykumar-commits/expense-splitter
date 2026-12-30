@@ -21,7 +21,7 @@ export function buildUpiLink(details: UpiPaymentDetails): string {
     cu: "INR",
     tn: details.note,
   });
-  return `upi://pay?${params.toString()}`;
+  return `upi://pay?${params.toString().replaceAll("+", "%20")}`;
 }
 
 /** Create the friendly WhatsApp reminder text for a group balance. */

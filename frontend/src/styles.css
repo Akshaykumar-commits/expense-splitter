@@ -1707,3 +1707,8 @@ body .welcome-page .welcome-card > span { color: #002970; background: #E5F8FD; }
 .percentage-meta .text-button, .reset-shares { color: #006b9e; }
 .reset-shares { margin-bottom: 10px; }
 
+.upi-payment { display: grid; gap: 8px; justify-items: start; }
+.upi-help { max-width: 320px; font-size: .9rem; overflow-wrap: anywhere; }
+.upi-help summary { cursor: pointer; color: #005b9a; }
+.upi-help svg { display: block; margin-top: 10px; background: white; border-radius: 8px; }
+.upi-help p { margin: 8px 0; }

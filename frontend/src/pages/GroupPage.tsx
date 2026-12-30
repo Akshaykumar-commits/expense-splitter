@@ -1,3 +1,4 @@
+import { UpiPayment } from "../components/UpiPayment";
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, getCurrentUserId } from "../api/client";
@@ -9,7 +10,7 @@ import { Loading } from "../components/Loading";
 import { Skeleton } from "../components/Skeleton";
 import { useToast } from "../components/Toast";
 import { formatPaise } from "../lib/money";
-import { buildUpiLink, buildWhatsAppMessage } from "../lib/phase2";
+import { buildWhatsAppMessage } from "../lib/phase2";
 
 function suggestionKey(fromUserId: string, toUserId: string): string {
   return `${fromUserId}:${toUserId}`;
@@ -142,8 +143,8 @@ export function GroupPage() {
                   const payee = members.find((member) => member.userId === payment.toUserId)?.user;
                   const noteText = `${group.name} settlement`;
                   return payee?.upiId
-                    ? <><a className="button button-primary" href={buildUpiLink({ upiId: payee.upiId, payeeName: payee.name, amountPaise: payment.amountPaise, note: noteText })}>Pay with UPI</a><button className="text-button copy-upi" type="button" onClick={() => void navigator.clipboard.writeText(buildUpiLink({ upiId: payee.upiId!, payeeName: payee.name, amountPaise: payment.amountPaise, note: noteText })).then(() => showToast("Copied"))}>Copy link</button></>
-                    : <><button className="button button-secondary" type="button" disabled>Pay with UPI</button><Link className="add-upi-link" to="/account">Add UPI ID to pay</Link></>;
+                    ? <UpiPayment details={{ upiId: payee.upiId, payeeName: payee.name, amountPaise: payment.amountPaise, note: noteText }} />
+                    : <span className="payment-hint">Recipient needs to add their UPI ID in Account.</span>;
                 })()}</div>
               </div>;
             })}
