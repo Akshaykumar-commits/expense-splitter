@@ -1,4 +1,5 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { getInstallPrompt, isInstalledApp, requestInstall, subscribeToInstall } from "../lib/installApp";
+import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
 import type { User, PersonalExpense } from "../api/types";
 import { api } from "../api/client";
 import { Button } from "../components/Button";
@@ -9,11 +10,6 @@ import { buildCsv, downloadTextFile } from "../lib/phase2";
 import { paiseToRupeesInput } from "../lib/money";
 import { clearCurrentUserId } from "../api/client";
 import { useNavigate } from "react-router-dom";
-
-interface InstallPromptEvent extends Event {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
-}
 
 function monthKey(date: Date): string { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`; }
 function initials(name: string): string { return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0] ?? "").join("").toUpperCase(); }
@@ -58,7 +54,7 @@ export function AccountPage() {
   const [upiId, setUpiId] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
+  const installPrompt = useSyncExternalStore(subscribeToInstall, getInstallPrompt, () => null);
   const [showInstallHelp, setShowInstallHelp] = useState(false);
   const [confirmText, setConfirmText] = useState("");
   const [progress, setProgress] = useState("");
@@ -69,9 +65,7 @@ export function AccountPage() {
       if (!active) return;
       setUser(me); setName(me.name); setPhone(me.phone ?? ""); setUpiId(me.upiId ?? "");
     }).catch((cause: unknown) => setError(cause instanceof Error ? cause.message : "Could not load account"));
-    const onPrompt = (event: Event) => { event.preventDefault(); setInstallPrompt(event as InstallPromptEvent); };
-    window.addEventListener("beforeinstallprompt", onPrompt);
-    return () => { active = false; window.removeEventListener("beforeinstallprompt", onPrompt); };
+    return () => { active = false; };
   }, []);
 
   async function saveProfile(event: FormEvent<HTMLFormElement>) {
@@ -111,10 +105,14 @@ export function AccountPage() {
   }
 
   async function installApp() {
-    if (!installPrompt) { setShowInstallHelp((value) => !value); return; }
-    await installPrompt.prompt();
-    await installPrompt.userChoice;
-    setInstallPrompt(null);
+    if (isInstalledApp()) { showToast("Expense Splitter is already installed."); return; }
+    if (!installPrompt) { setShowInstallHelp(true); return; }
+    try {
+      const outcome = await requestInstall();
+      if (outcome === "unavailable") setShowInstallHelp(true);
+    } catch {
+      setShowInstallHelp(true);
+    }
   }
 
   return <section className="account-page">
