@@ -1712,10 +1712,20 @@ body .welcome-page .welcome-card > span { color: #002970; background: #E5F8FD; }
 .upi-help summary { cursor: pointer; color: #005b9a; }
 .upi-help svg { display: block; margin-top: 10px; background: white; border-radius: 8px; }
 .upi-help p { margin: 8px 0; }
-.scan-home-banner { display: flex; align-items: center; gap: 14px; padding: 15px 18px; margin: 12px 0 18px; border-radius: 18px; background: #002970; color: white; text-decoration: none; }
-.scan-home-banner > span:nth-child(2) { display: grid; flex: 1; gap: 3px; }
-.scan-home-banner strong { font-size: 1.1rem; color: white; }
-.scan-home-banner small { color: #d4e9ff; }
-.scan-home-icon { display: grid; place-items: center; width: 46px; height: 46px; flex: 0 0 46px; border-radius: 13px; background: #68e4d4; color: #002970; }
-.scan-home-icon svg { width: 26px; height: 26px; }
+.scan-pay-card { overflow: hidden; margin: 14px 0 20px; border: 1px solid #48326e; border-radius: 22px; background: #110d1e; color: white; }
+.scan-pay-art { position: relative; display: flex; min-height: 160px; align-items: center; gap: 18px; overflow: hidden; padding: 20px; color: white; text-decoration: none; background: radial-gradient(ellipse at 25% 105%, #7539df 0%, #291454 42%, #140e26 78%); }
+.scan-pay-waves { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: #a77aff; stroke-width: 1; opacity: .24; }
+.scan-pay-tile, .scan-pay-caption, .scan-pay-arrow { position: relative; }
+.scan-pay-tile { display: grid; align-content: center; justify-items: center; width: 100px; height: 100px; flex: 0 0 100px; border: 1px solid #ad80ff; border-radius: 13px; background: linear-gradient(150deg, #18102b, #5325ab 78%, #955fff); box-shadow: 0 0 24px #814cff66, inset 0 0 18px #a774ff44; color: #f2eaff; }
+.scan-pay-tile span { font-size: 1.55rem; font-weight: 850; letter-spacing: .09em; line-height: 1; }
+.scan-pay-tile em { font-family: Georgia, serif; font-size: 1.4rem; line-height: 1.1; }
+.scan-pay-caption { display: grid; flex: 1; gap: 5px; }
+.scan-pay-caption strong { color: white; font-size: clamp(1.25rem, 4vw, 2rem); }
+.scan-pay-caption small { color: #e0d4ff; }
+.scan-pay-arrow { font-size: 1.5rem; color: #d8c7ff; }
+.scan-pay-actions { display: flex; gap: 10px; padding: 12px 16px; }
+.scan-pay-actions :is(button, a) { display: flex; flex: 1; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 8px; border: 1px solid #4b3a65; border-radius: 999px; background: #21182f; color: #f2eaff; text-decoration: none; font: inherit; font-weight: 650; cursor: pointer; }
+.scan-qr-overlay { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 16px; background: #080618aa; }
+.scan-qr-dialog { display: grid; justify-items: center; gap: 12px; width: min(100%, 340px); padding: 22px; border-radius: 20px; background: white; color: #14243a; }
+.scan-qr-dialog > button { justify-self: end; }
 .scan-video { width: min(100%, 480px); max-height: 55vh; border-radius: 14px; background: #14243a; }

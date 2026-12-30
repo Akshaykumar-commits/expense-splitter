@@ -4,6 +4,7 @@ import { api, getCurrentUserId } from "../api/client";
 import type { Group, GroupBalances, PersonalExpense, PersonalMoneySummary, SavingsGoalSummary, SmartBudget, SurvivalState, UpcomingRecurringPayments } from "../api/types";
 import { Skeleton } from "../components/Skeleton";
 import { RemindersCard } from "../components/RemindersCard";
+import { ScanPayCard } from "../components/ScanPayCard";
 import { formatPaise } from "../lib/money";
 
 interface DashboardSection<T> {
@@ -128,10 +129,7 @@ export function HomePage() {
     <section className="home-page home-dashboard">
       <p className="eyebrow paytm-home-eyebrow">Your money, your way</p>
       <h1 className="paytm-home-title">A little more in control.</h1>
-      <Link className="scan-home-banner" to="/scan">
-        <span className="scan-home-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5M7 12h10" /></svg></span>
-        <span><strong>Scan to pay</strong><small>Scan or upload a UPI QR code</small></span><span aria-hidden="true">→</span>
-      </Link>
+      <ScanPayCard />
 
       <section className="paytm-dashboard-hero" aria-label="Your money summary">
         <article className="paytm-hero-money">
