@@ -155,17 +155,20 @@ export function NewExpensePage() {
         </div>
         <fieldset className="participant-fieldset">
           <legend>Participants</legend>
-          <p className="muted">{splitType === "EQUAL" ? "The total is divided equally among selected people." : splitType === "AMOUNT" ? "Enter each person's share in rupees. The shares must add up to the total." : "Shares start equal. Edit anyone's percentage and the remaining percentage is divided equally among people set to Auto."}</p>
-          {splitType === "PERCENTAGE" && Object.keys(percentageInputs).length > 0 ? <button className="text-button reset-shares" type="button" onClick={() => setPercentageInputs({})}>Reset all to equal</button> : null}
+          <p className="muted">{splitType === "EQUAL" ? "The total is divided equally among selected people." : splitType === "AMOUNT" ? "Enter each person's share in rupees. The shares must add up to the total." : participants.length === 1 ? "The only selected person covers 100% of the bill." : "Shares start equal. Edit anyone's percentage and the remaining percentage is divided equally among people set to Auto."}</p>
+          {splitType === "PERCENTAGE" && participants.length > 1 && Object.keys(percentageInputs).length > 0 ? <button className="text-button reset-shares" type="button" onClick={() => setPercentageInputs({})}>Reset all to equal</button> : null}
           <div className="choice-list">
             {(group?.members ?? []).map((member) => {
               const isSelected = selected[member.userId] ?? false;
-              const manual = percentageInputs[member.userId] !== undefined;
+              const manual = participants.length > 1 && percentageInputs[member.userId] !== undefined;
               return <div className="choice-row" key={member.userId}>
                 <label className="participant-choice">
                   <input type="checkbox" checked={isSelected} onChange={(event) => {
                     setSelected((current) => ({ ...current, [member.userId]: event.target.checked }));
-                    if (!event.target.checked) useAutomaticShare(member.userId);
+                    if (!event.target.checked) {
+                      if (participants.length === 2) setPercentageInputs({});
+                      else useAutomaticShare(member.userId);
+                    }
                   }} />
                   <span>{member.user.name}</span>
                 </label>
@@ -174,7 +177,7 @@ export function NewExpensePage() {
                 {isSelected && splitType === "PERCENTAGE" ? <div className="percentage-share">
                   <div className="percentage-control">
                     <input className="input" type="text" inputMode="decimal" aria-label={`Percentage for ${member.user.name}`}
-                      placeholder="0" value={percentageAllocation.values[member.userId] ?? ""}
+                      placeholder="0" value={percentageAllocation.values[member.userId] ?? ""} readOnly={participants.length === 1}
                       onFocus={(event) => event.currentTarget.select()}
                       onChange={(event) => setPercentageInputs((current) => ({ ...current, [member.userId]: event.target.value }))}
                       onBlur={(event) => { if (!event.target.value.trim()) useAutomaticShare(member.userId); }} />

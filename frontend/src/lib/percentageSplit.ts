@@ -17,6 +17,9 @@ function displayPercent(points: number): string {
 
 /** Keep edited shares fixed and divide the rest among the other participants. */
 export function allocatePercentages(ids: string[], overrides: Record<string, string>): PercentageAllocation {
+  if (ids.length === 1 && ids[0] !== undefined) {
+    return { values: { [ids[0]]: "100" }, points: { [ids[0]]: 10000 }, error: null };
+  }
   const values: Record<string, string> = {};
   const points: Record<string, number> = {};
   const automatic: string[] = [];
