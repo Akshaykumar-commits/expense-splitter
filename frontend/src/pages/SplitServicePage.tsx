@@ -1,4 +1,5 @@
 import { UpiPayment } from "../components/UpiPayment";
+import { DirectUpiPayment } from "../components/DirectUpiPayment";
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api, getCurrentUserId } from "../api/client";
@@ -96,7 +97,9 @@ export function SplitServicePage() {
   return <section className="split-service-page">
     <div className="page-heading"><div><p className="eyebrow"><Link to="/home">Home</Link> / Split &amp; Settle</p>
       <h1>{services[validService].title}</h1><p className="muted">{services[validService].description}</p></div></div>
+    {validService === "pay" ? <DirectUpiPayment /> : null}
     <section className="panel stack">
+      {validService === "pay" ? <h2>Pay a group balance</h2> : null}
       <label className="field"><span className="field-label">Choose a group</span>
         <select className="select" value={groupId} disabled={groupsLoading} onChange={(event) => {
           setError(null);
